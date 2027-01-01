@@ -145,7 +145,7 @@ function renderLogs() {
       amountInput.value = log.amount || 1;
       toggleAmountField();
       logBtn.textContent = 'Save Changes';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('logCard').scrollIntoView({ behavior: 'smooth' });
     });
   });
 
