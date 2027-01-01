@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10b981">
+  <title>SmokeFree Tracker</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>SmokeFree</h1>
+      <button id="settingsBtn" class="icon-btn" title="Settings">⚙️</button>
+    </header>
+
+    <section id="setupScreen" class="card hidden">
+      <h2>Set Up Your Tracker</h2>
+      <label>
+        Quit Date & Time
+        <input type="datetime-local" id="quitDateInput">
+      </label>
+      <label>
+        Cigarettes per day
+        <input type="number" id="cigsPerDayInput" min="1" value="10">
+      </label>
+      <label>
+        Cigarettes per pack
+        <input type="number" id="cigsPerPackInput" min="1" value="20">
+      </label>
+      <label>
+        Price per pack
+        <input type="number" id="pricePerPackInput" min="0" step="0.01" value="180">
+      </label>
+      <label>
+        Currency symbol
+        <input type="text" id="currencyInput" maxlength="3" value="₱">
+      </label>
+      <button id="saveSettingsBtn" class="primary-btn">Save & Start Tracking</button>
+    </section>
+
+    <main id="dashboard" class="hidden">
+      <div class="card hero-card">
+        <p class="subtitle">Smoke-Free Time</p>
+        <div id="timeDisplay" class="big-stat">0d 0h 0m</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="card stat-card">
+          <p class="subtitle">Money Saved</p>
+          <div id="moneyDisplay" class="stat">₱0.00</div>
+        </div>
+        <div class="card stat-card">
+          <p class="subtitle">Avoided</p>
+          <div id="cigsDisplay" class="stat">0 cigs</div>
+        </div>
+      </div>
+
+      <section class="card">
+        <h2>Log a Craving or Habit</h2>
+        <div class="row">
+          <select id="triggerInput">
+            <option value="Stress">Stress</option>
+            <option value="After meal">After meal</option>
+            <option value="Coffee / Drink">Coffee / Drink</option>
+            <option value="Boredom">Boredom</option>
+            <option value="Social / Friends">Social / Friends</option>
+          </select>
+          <select id="outcomeInput">
+            <option value="Resisted">Resisted 💪</option>
+            <option value="Lapsed">Smoked 1</option>
+          </select>
+        </div>
+        <button id="logBtn" class="primary-btn">Log Entry</button>
+      </section>
+
+      <section class="card">
+        <h2>Recent Logs</h2>
+        <ul id="logList" class="log-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
