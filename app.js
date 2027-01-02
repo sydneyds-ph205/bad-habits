@@ -15,6 +15,7 @@ const setupScreen = document.getElementById('setupScreen');
 const dashboard = document.getElementById('dashboard');
 const settingsBtn = document.getElementById('settingsBtn');
 const saveSettingsBtn = document.getElementById('saveSettingsBtn');
+const resetDataBtn = document.getElementById('resetDataBtn');
 const logBtn = document.getElementById('logBtn');
 
 const quitDateInput = document.getElementById('quitDateInput');
@@ -230,6 +231,16 @@ saveSettingsBtn.addEventListener('click', () => {
   };
   localStorage.setItem(STORAGE_SETTINGS, JSON.stringify(settings));
   showDashboard();
+});
+
+resetDataBtn.addEventListener('click', () => {
+  const confirmed = confirm('Delete all saved logs and reset your tracker settings?');
+  if (!confirmed) return;
+
+  localStorage.removeItem(STORAGE_LOGS);
+  localStorage.removeItem(STORAGE_SETTINGS);
+  editingIndex = null;
+  showSetup(null);
 });
 
 logBtn.addEventListener('click', () => {
